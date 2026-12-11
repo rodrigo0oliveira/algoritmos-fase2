@@ -1,8 +1,8 @@
 package com.algoritmos.entidades;
 
 public enum StatusResponse {
-    OK("OK"),
-    ENTRADA_INVALIDA("entrada_inválida"),
+    OK("ok"),
+    ENTRADA_INVALIDA("entrada_invalida"),
     SEM_CAMINHO("sem_caminho");
 
     private final String descricao;

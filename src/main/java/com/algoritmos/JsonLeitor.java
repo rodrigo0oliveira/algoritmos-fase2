@@ -13,17 +13,17 @@ public class JsonLeitor {
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
-    public static ResolverResponse lerEntrada(String entrada) throws JsonProcessingException {
+    public static ResolverResponse validar(String entrada) throws JsonProcessingException {
         JsonNode node = MAPPER.readTree(entrada);
 
         if (node == null || !node.isObject() || !node.has("custos")) {
-            return new ResolverResponse(StatusResponse.ENTRADA_INVALIDA.getDescricao(), "Objeto inválido", null, null);
+            return new ResolverResponse(StatusResponse.ENTRADA_INVALIDA.getDescricao(), "Objeto inválido", null, null, null);
         }
 
         JsonNode custos = node.get("custos");
 
-        if (!custos.isArray() || custos.size() == 0) {
-            return new ResolverResponse(StatusResponse.ENTRADA_INVALIDA.getDescricao(), "Matriz vazia", null, null);
+        if (!custos.isArray() || custos.isEmpty()) {
+            return new ResolverResponse(StatusResponse.ENTRADA_INVALIDA.getDescricao(), "Matriz vazia", null, null, null);
         }
 
         int numLinhas = custos.size();
@@ -33,7 +33,7 @@ public class JsonLeitor {
         for (int i = 0; i < numLinhas; i++) {
             JsonNode linha = custos.get(i);
             if (!linha.isArray() || linha.size() == 0 || linha.size() != numColunas) {
-                return new ResolverResponse(StatusResponse.ENTRADA_INVALIDA.getDescricao(), "Tamanho de linhas e colunas diferentes", null, null);
+                return new ResolverResponse(StatusResponse.ENTRADA_INVALIDA.getDescricao(), "Tamanho de linhas e colunas diferentes", null, null, null);
             }
 
             matriz[i] = new Integer[numColunas];
@@ -44,10 +44,10 @@ public class JsonLeitor {
                 } else if (celula.isInt() && celula.intValue() > 0) {
                     matriz[i][j] = celula.intValue();
                 } else {
-                    return new ResolverResponse(StatusResponse.ENTRADA_INVALIDA.getDescricao(), "Valores inválidos", null, null);
+                    return new ResolverResponse(StatusResponse.ENTRADA_INVALIDA.getDescricao(), "Valores inválidos", null, null, null);
                 }
             }
         }
-        return new ResolverResponse(StatusResponse.OK.getDescricao(), "", matriz, null);
+        return new ResolverResponse(StatusResponse.OK.getDescricao(), "", matriz, null, null);
     }
 }

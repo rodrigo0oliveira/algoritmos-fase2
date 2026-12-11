@@ -13,11 +13,12 @@ public class Recursivo {
 
     public static ResolverResponse resolver(String entrada) {
         try {
-            ResolverResponse response = JsonLeitor.lerEntrada(entrada);
+            ResolverResponse response = JsonLeitor.validar(entrada);
             if (!StatusResponse.OK.getDescricao().equals(response.getStatus())) {
                 return response;
             }
 
+            chamadas = 0;
             Integer custo = recursivo(response.getMatriz(), 0, 0);
 
             if (custo == null) {
@@ -30,13 +31,11 @@ public class Recursivo {
             System.out.println(response);
             return response;
         } catch (JsonProcessingException e) {
-            return new ResolverResponse(StatusResponse.ENTRADA_INVALIDA.getDescricao(), "Erro ao processar JSON", null, null);
+            return new ResolverResponse(StatusResponse.ENTRADA_INVALIDA.getDescricao(), "Erro ao processar JSON", null, null, null);
         }
     }
 
     public static Integer recursivo(Integer[][] custos, int linha, int coluna) {
-
-        chamadas++;
 
         int lengthLinha = custos.length - 1;
         int lengthColuna = custos[0].length - 1;
@@ -45,6 +44,8 @@ public class Recursivo {
         ) {
             return null;
         }
+
+        chamadas++;
 
         if (custos[linha][coluna] == null) {
             return null;

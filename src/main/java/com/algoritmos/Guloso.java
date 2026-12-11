@@ -11,7 +11,7 @@ public class Guloso {
 
     public static ResolverResponse guloso(String entrada) {
         try {
-            ResolverResponse response = JsonLeitor.lerEntrada(entrada);
+            ResolverResponse response = JsonLeitor.validar(entrada);
             if (!StatusResponse.OK.getDescricao().equals(response.getStatus())) {
                 return response;
             }
@@ -27,7 +27,7 @@ public class Guloso {
             System.out.println(response);
             return response;
         } catch (JsonProcessingException e) {
-            return new ResolverResponse(StatusResponse.ENTRADA_INVALIDA.getDescricao(), "Erro ao processar JSON", null, null);
+            return new ResolverResponse(StatusResponse.ENTRADA_INVALIDA.getDescricao(), "Erro ao processar JSON", null, null, null);
         }
     }
 
